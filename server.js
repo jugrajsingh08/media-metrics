@@ -62,4 +62,4 @@ const server = http.createServer(async (req, res) => {
     } catch { send(res, 404, { error: 'File not found. Run npm run build first.' }); }
   } catch (error) { console.error(error); send(res, 500, { error: 'Unexpected server error.' }); }
 });
-server.listen(Number(process.env.PORT || 3001), '127.0.0.1', () => console.log('Media Metrics: http://localhost:' + (process.env.PORT || 3001)));
+server.listen(Number(process.env.PORT || 3001), '0.0.0.0', () => console.log('Media Metrics running on port ' + (process.env.PORT || 3001)));
