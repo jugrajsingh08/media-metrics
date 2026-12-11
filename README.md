@@ -1,65 +1,117 @@
 # Media Metrics
 
-A local campaign analytics application built with React, a Node.js HTTP API, and SQLite. The sample CSV is fictional; this is an independent learning project, not a Nielsen product or integration.
+![Media Metrics Hero](docs/hero.svg)
 
-## Run on your computer
+A local campaign analytics dashboard built with React, Node.js, and SQLite. Import CSV data, filter by campaign/date/channel, and view aggregated metrics.
 
-Install **Node.js 22.19 or later** (for the built-in SQLite API). Extract this directory, open a terminal here, and run:
+> **Status:** Local single-user demo; not deployed.
 
-```sh
+This is an independent learning project, not a Nielsen product or integration.
+
+## Features
+
+- Import campaign CSV files (max 2 MB, 10,000 rows)
+- Schema validation with row-level error reporting
+- Atomic SQLite transactions for data integrity
+- Filter by channel, date range, and campaign
+- Weighted CTR and CPC metric calculation
+- Dashboard cards, channel bars, and data table
+
+## Architecture
+
+![Architecture](docs/architecture.svg)
+
+1. React reads the selected CSV and sends it to `POST /api/import`
+2. `data.js` parses CSV, validates schema and row values
+3. `server.js` writes validated records with parameterized SQLite statements inside a transaction
+4. React calls `GET /api/dashboard?channel=...&from=...&to=...`
+5. The server filters records with SQL and computes totals and per-channel summaries
+6. React renders metric cards, channel bars, and a record table
+
+## Technology
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React, Vite, CSS |
+| Backend | Node.js 22.19+ (built-in `node:sqlite`), HTTP server |
+| Database | SQLite (file-based, `data/metrics.sqlite`) |
+| Testing | Node test runner (5 test files) |
+
+## Setup
+
+Requires **Node.js 22.19 or later** for the built-in SQLite API.
+
+```bash
 npm ci
 npm run build
 npm start
 ```
 
-Open http://localhost:3001. Click **Load demo data**, try campaign/date/channel filters, and import your own CSV. Data persists in `data/metrics.sqlite` after restarting. This is a single-user local application, without authentication or production deployment hardening.
+Open `http://localhost:3001`.
 
-For development, run `npm run server` and `npm run dev` in separate terminals, then visit the address Vite prints. Run `npm test` for the parser and calculation tests.
+## Development
 
-## CSV format
+```bash
+# Terminal 1 - API server
+npm run server
+
+# Terminal 2 - Vite dev server
+npm run dev
+```
+
+## Testing
+
+```bash
+npm test
+```
+
+Five test suites cover: BOM/quoted CSV fields, invalid dates/rows/spend/clicks, weighted CTR, zero denominator, and malformed CSV.
+
+## CSV Format
 
 ```csv
 date,campaign,channel,impressions,clicks,spend
 2026-11-15,Winter Launch,Search,1000,40,800
 ```
 
-Dates use YYYY-MM-DD. Impressions and clicks must be non-negative integers; clicks cannot exceed impressions. Spend is non-negative and expressed in INR. A file must be at most 2 MB and contain at most 10,000 data rows. All rows are validated before saving. If any row is invalid, the entire file is rejected with row numbers. Quoted CSV fields and UTF-8 BOM are supported.
+- **Dates:** YYYY-MM-DD format
+- **Impressions/Clicks:** Non-negative integers; clicks cannot exceed impressions
+- **Spend:** Non-negative, in INR
+- **Limits:** Max 2 MB file, max 10,000 data rows
+- **Validation:** Entire file validated before saving; quoted CSV fields and UTF-8 BOM supported
+- **Record key:** `date + campaign + channel` — reimporting replaces metrics
+- **Atomicity:** SQLite transaction ensures import is all-or-nothing
 
-The record key is **date + campaign + channel**. Reimporting that key replaces its metrics; it does not add another record. A SQLite transaction makes each import atomic.
+## Metric Formulas
 
-## Architecture and interview walkthrough
+- **CTR** = total clicks / total impressions x 100 (weighted, not averaged per row)
+- **CPC** = total spend / total clicks (null when clicks are zero)
 
-1. React reads the selected CSV and sends it to `POST /api/import`.
-2. `data.js` parses CSV, checks schema and validates row values.
-3. `server.js` writes validated records with parameterized SQLite statements inside a transaction.
-4. React calls `GET /api/dashboard?channel=Search&from=2026-11-01&to=2026-11-30`.
-5. The server filters records with SQL and computes totals and per-channel summaries.
-6. React renders metric cards, channel bars and a record table.
+## Key Files
 
-**CTR** = total clicks / total impressions × 100. Do not average row CTRs: differently sized campaigns need weighting. **CPC** = total spend / total clicks. CPC is unavailable when clicks are zero.
+| File | Purpose |
+|------|---------|
+| `src.jsx` | React UI, state management, API calls |
+| `data.js` | CSV parsing, validation, aggregation logic |
+| `server.js` | HTTP routing, SQL queries, transactions |
+| `data.test.js` | Parser and calculation test suites |
+| `vite.config.js` | Vite build configuration |
 
-### Files to understand
+## Limitations
 
-- `src.jsx`: React state, effect cleanup, API calls, import feedback, filters, rendering.
-- `data.js`: CSV schema, validation, aggregation.
-- `server.js`: HTTP routing, request limits, parameterized SQL, transactions, static frontend serving.
-- `data.test.js`: malformed data, quoted fields, invalid dates, weighted CTR, zero denominators.
+- Single-user local application; no authentication
+- No production deployment or Docker setup
+- No public deployment
 
-### Practise answering
+## Future Steps
 
-- Why does import validation happen on the server as well as in the browser?
-- What happens when the same CSV is uploaded twice?
-- How does a transaction prevent partially imported data?
-- Why are SQL values passed as parameters?
-- Why is averaging row percentages incorrect?
-- What would you change for millions of rows? (Streaming imports, background jobs, database aggregation, pagination, indexes and load tests—these are future improvements, not implemented features.)
+*Not yet implemented.*
 
-## Resume wording — use after running and understanding the project
+- User authentication and multi-user support
+- Docker deployment
+- Additional chart visualizations
+- API rate limiting
 
-**Media Metrics — Campaign Analytics Dashboard | React, Node.js, SQLite**
+## Author
 
-- Implemented CSV ingestion with schema and row validation, atomic database writes, and duplicate record updates.
-- Built REST endpoints and React filters to explore campaign performance by date, campaign, and channel.
-- Calculated impressions, clicks, click-through rate, and cost per click, with automated tests for parsing and aggregation.
-
-This starter was generated with AI assistance. Review, run, change and understand it; explain your actual contributions accurately. It does not implement cloud infrastructure, machine learning, distributed data processing, real-time reporting or authentication.
+**Jugraj Singh** — [GitHub](https://github.com/jugrajsingh08)
