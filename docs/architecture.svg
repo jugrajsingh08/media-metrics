@@ -1,40 +1,15 @@
-&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500"&gt;
-  &lt;defs&gt;
-    &lt;linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%"&gt;
-      &lt;stop offset="0%" style="stop-color:#1c1c2a"/&gt;
-      &lt;stop offset="100%" style="stop-color:#2a2a3a"/&gt;
-    &lt;/linearGradient&gt;
-    &lt;marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"&gt;
-      &lt;polygon points="0 0, 10 3.5, 0 7" fill="#d4a017" opacity="0.7"/&gt;
-    &lt;/marker&gt;
-  &lt;/defs&gt;
-  &lt;rect width="1200" height="500" fill="url(#bg2)" rx="12"/&gt;
-  &lt;text x="600" y="40" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="22" font-weight="700" fill="#d4a017" letter-spacing="2"&gt;MEDIA METRICS — ARCHITECTURE&lt;/text&gt;
-  &lt;rect x="40" y="80" width="160" height="80" rx="8" fill="none" stroke="#7a8a4e" stroke-width="2"/&gt;
-  &lt;text x="120" y="115" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="#f5f0e8"&gt;CSV File&lt;/text&gt;
-  &lt;text x="120" y="138" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10" fill="#7a8a4e"&gt;date,campaign,...&lt;/text&gt;
-  &lt;line x1="200" y1="120" x2="270" y2="120" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;rect x="270" y="80" width="180" height="80" rx="8" fill="none" stroke="#7a8a4e" stroke-width="2"/&gt;
-  &lt;text x="360" y="115" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="#f5f0e8"&gt;React + Vite&lt;/text&gt;
-  &lt;text x="360" y="138" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10" fill="#7a8a4e"&gt;UI Dashboard&lt;/text&gt;
-  &lt;line x1="450" y1="120" x2="520" y2="120" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;text x="485" y="110" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="9" fill="#d4a017" opacity="0.8"&gt;POST /api/import&lt;/text&gt;
-  &lt;rect x="520" y="80" width="180" height="80" rx="8" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.6"/&gt;
-  &lt;text x="610" y="115" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="#f5f0e8"&gt;Node.js API&lt;/text&gt;
-  &lt;text x="610" y="138" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10" fill="#d4a017" opacity="0.8"&gt;HTTP Server :3001&lt;/text&gt;
-  &lt;line x1="610" y1="160" x2="610" y2="210" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;rect x="520" y="210" width="180" height="80" rx="8" fill="none" stroke="#7a8a4e" stroke-width="2"/&gt;
-  &lt;text x="610" y="245" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="#f5f0e8"&gt;CSV Parser&lt;/text&gt;
-  &lt;text x="610" y="268" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10" fill="#7a8a4e"&gt;Validate + Schema&lt;/text&gt;
-  &lt;line x1="610" y1="290" x2="610" y2="340" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;rect x="520" y="340" width="180" height="80" rx="8" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.6"/&gt;
-  &lt;text x="610" y="375" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="#f5f0e8"&gt;SQLite Transaction&lt;/text&gt;
-  &lt;text x="610" y="398" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10" fill="#d4a017" opacity="0.8"&gt;Atomic Write&lt;/text&gt;
-  &lt;line x1="700" y1="380" x2="790" y2="380" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;rect x="790" y="340" width="180" height="80" rx="8" fill="none" stroke="#7a8a4e" stroke-width="2"/&gt;
-  &lt;text x="880" y="375" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="15" font-weight="600" fill="#f5f0e8"&gt;SQL Aggregation&lt;/text&gt;
-  &lt;text x="880" y="398" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="10" fill="#7a8a4e"&gt;Filtered + Grouped&lt;/text&gt;
-  &lt;line x1="880" y1="340" x2="880" y2="210" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;line x1="880" y1="210" x2="700" y2="120" stroke="#d4a017" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.7"/&gt;
-  &lt;text x="600" y="470" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="11" fill="#f5f0e8" opacity="0.5"&gt;Dashboard Cards  •  Channel Bars  •  Data Table  •  CTR / CPC Metrics&lt;/text&gt;
-&lt;/svg&gt;
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">Media Metrics data flow</title><desc id="desc">CSV import flows through React, Node API, validation and transactional SQLite writes, then aggregated dashboard queries.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171821"/><stop offset="1" stop-color="#292a36"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#d4a017" stroke-width="1.2"/></marker></defs>
+<rect width="1200" height="500" rx="22" fill="url(#bg)" stroke="#65552d" stroke-width="2"/><text x="42" y="48" fill="#f5f0e8" font-family="Arial, sans-serif" font-size="25" font-weight="700">DATA FLOW ARCHITECTURE</text><text x="42" y="72" fill="#b6a16c" font-family="monospace" font-size="12" letter-spacing="1.4">CSV IMPORT / VALIDATION / ANALYTICS</text>
+<g font-family="Arial, sans-serif" text-anchor="middle"><rect x="35" y="133" width="145" height="145" rx="14" fill="#30291d" stroke="#d4a017" stroke-width="2"/><text x="107" y="174" fill="#e7bf69" font-size="14" font-weight="700">INPUT</text><text x="107" y="213" fill="#fff7e8" font-size="20" font-weight="700">CSV file</text><text x="107" y="244" fill="#d4ccbb" font-size="12">Campaign rows</text>
+<rect x="205" y="133" width="145" height="145" rx="14" fill="#25271f" stroke="#89905e" stroke-width="2"/><text x="277" y="174" fill="#d7d7a8" font-size="14" font-weight="700">UI</text><text x="277" y="213" fill="#f5f0e8" font-size="19" font-weight="700">React + Vite</text><text x="277" y="244" fill="#c6c1ad" font-size="12">Select / upload</text>
+<rect x="375" y="133" width="145" height="145" rx="14" fill="#25271f" stroke="#89905e" stroke-width="2"/><text x="447" y="174" fill="#d7d7a8" font-size="14" font-weight="700">API</text><text x="447" y="213" fill="#f5f0e8" font-size="19" font-weight="700">Node.js</text><text x="447" y="244" fill="#c6c1ad" font-size="12">HTTP endpoint</text>
+<rect x="545" y="133" width="145" height="145" rx="14" fill="#30291d" stroke="#d4a017" stroke-width="2"/><text x="617" y="174" fill="#e7bf69" font-size="14" font-weight="700">INGESTION</text><text x="617" y="213" fill="#fff7e8" font-size="18" font-weight="700">Parse + Validate</text><text x="617" y="244" fill="#d4ccbb" font-size="12">CSV schema / rows</text>
+<rect x="715" y="133" width="145" height="145" rx="14" fill="#25271f" stroke="#89905e" stroke-width="2"/><text x="787" y="174" fill="#d7d7a8" font-size="14" font-weight="700">PERSISTENCE</text><text x="787" y="213" fill="#f5f0e8" font-size="19" font-weight="700">SQLite</text><text x="787" y="244" fill="#c6c1ad" font-size="12">Atomic transaction</text>
+<rect x="885" y="133" width="145" height="145" rx="14" fill="#30291d" stroke="#d4a017" stroke-width="2"/><text x="957" y="174" fill="#e7bf69" font-size="14" font-weight="700">QUERIES</text><text x="957" y="213" fill="#fff7e8" font-size="18" font-weight="700">SQL</text><text x="957" y="244" fill="#d4ccbb" font-size="12">Filters / aggregates</text>
+<rect x="1055" y="133" width="110" height="145" rx="14" fill="#25271f" stroke="#89905e" stroke-width="2"/><text x="1110" y="174" fill="#d7d7a8" font-size="14" font-weight="700">OUTPUT</text><text x="1110" y="213" fill="#f5f0e8" font-size="18" font-weight="700">Dashboard</text><text x="1110" y="244" fill="#c6c1ad" font-size="12">Cards / chart</text></g>
+<g stroke="#d4a017" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M180 205H199"/><path d="M350 205H369"/><path d="M520 205H539"/><path d="M690 205H709"/><path d="M860 205H879"/><path d="M1030 205H1049"/></g>
+<rect x="35" y="330" width="1130" height="95" rx="15" fill="#20212b" stroke="#5b5437"/><text x="58" y="363" fill="#e0b64f" font-family="monospace" font-size="14" letter-spacing="1.2">ANALYTICS &amp; SAFEGUARDS</text>
+<g font-family="Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle"><rect x="58" y="380" width="225" height="30" rx="8" fill="#343124" stroke="#9b854d"/><text x="170" y="400" fill="#f5f0e8">Atomic CSV imports</text><rect x="300" y="380" width="225" height="30" rx="8" fill="#343124" stroke="#9b854d"/><text x="412" y="400" fill="#f5f0e8">Date / channel filters</text><rect x="542" y="380" width="225" height="30" rx="8" fill="#343124" stroke="#9b854d"/><text x="654" y="400" fill="#f5f0e8">Weighted CTR</text><rect x="784" y="380" width="225" height="30" rx="8" fill="#343124" stroke="#9b854d"/><text x="896" y="400" fill="#f5f0e8">CPC calculation</text></g>
+<text x="42" y="470" fill="#aaa99a" font-family="monospace" font-size="11">LOCAL SINGLE-USER LEARNING PROJECT • NOT DEPLOYED</text></svg>
