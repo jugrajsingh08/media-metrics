@@ -6,8 +6,6 @@ A local campaign analytics dashboard built with React, Node.js, and SQLite. Impo
 
 > **Status:** Local single-user demo; not deployed.
 
-This is an independent learning project, not a Nielsen product or integration.
-
 ## Features
 
 - Import campaign CSV files (max 2 MB, 10,000 rows)
