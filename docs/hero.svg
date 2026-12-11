@@ -1,37 +1,8 @@
-&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260"&gt;
-  &lt;defs&gt;
-    &lt;linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"&gt;
-      &lt;stop offset="0%" style="stop-color:#1c1c2a"/&gt;
-      &lt;stop offset="100%" style="stop-color:#2a2a3a"/&gt;
-    &lt;/linearGradient&gt;
-  &lt;/defs&gt;
-  &lt;rect width="1200" height="260" fill="url(#bg)" rx="12"/&gt;
-  &lt;g opacity="0.06" stroke="#7a8a4e" stroke-width="0.5"&gt;
-    &lt;line x1="0" y1="52" x2="1200" y2="52"/&gt;
-    &lt;line x1="0" y1="104" x2="1200" y2="104"/&gt;
-    &lt;line x1="0" y1="156" x2="1200" y2="156"/&gt;
-    &lt;line x1="0" y1="208" x2="1200" y2="208"/&gt;
-    &lt;line x1="200" y1="0" x2="200" y2="260"/&gt;
-    &lt;line x1="400" y1="0" x2="400" y2="260"/&gt;
-    &lt;line x1="600" y1="0" x2="600" y2="260"/&gt;
-    &lt;line x1="800" y1="0" x2="800" y2="260"/&gt;
-    &lt;line x1="1000" y1="0" x2="1000" y2="260"/&gt;
-  &lt;/g&gt;
-  &lt;g transform="translate(80,70)"&gt;
-    &lt;rect x="0" y="20" width="70" height="80" rx="4" fill="none" stroke="#d4a017" stroke-width="2"/&gt;
-    &lt;rect x="5" y="25" width="60" height="8" rx="2" fill="#7a8a4e" opacity="0.5"/&gt;
-    &lt;rect x="5" y="38" width="45" height="8" rx="2" fill="#d4a017" opacity="0.4"/&gt;
-    &lt;rect x="5" y="51" width="55" height="8" rx="2" fill="#7a8a4e" opacity="0.5"/&gt;
-    &lt;rect x="5" y="64" width="35" height="8" rx="2" fill="#d4a017" opacity="0.4"/&gt;
-    &lt;rect x="5" y="77" width="50" height="8" rx="2" fill="#7a8a4e" opacity="0.5"/&gt;
-    &lt;line x1="80" y1="100" x2="80" y2="20" stroke="#d4a017" stroke-width="2"/&gt;
-    &lt;line x1="80" y1="100" x2="10" y2="100" stroke="#d4a017" stroke-width="2"/&gt;
-    &lt;rect x="20" y="70" width="12" height="30" fill="#7a8a4e" opacity="0.6"/&gt;
-    &lt;rect x="38" y="50" width="12" height="50" fill="#d4a017" opacity="0.6"/&gt;
-    &lt;rect x="56" y="35" width="12" height="65" fill="#7a8a4e" opacity="0.6"/&gt;
-  &lt;/g&gt;
-  &lt;text x="200" y="115" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="48" font-weight="700" fill="#d4a017" letter-spacing="4"&gt;MEDIA METRICS&lt;/text&gt;
-  &lt;text x="200" y="155" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" fill="#f5f0e8" opacity="0.85"&gt;Campaign Analytics Dashboard&lt;/text&gt;
-  &lt;text x="200" y="195" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#7a8a4e" letter-spacing="1"&gt;React  •  Node.js  •  SQLite&lt;/text&gt;
-  &lt;line x1="200" y1="130" x2="620" y2="130" stroke="#d4a017" stroke-width="1" opacity="0.3"/&gt;
-&lt;/svg&gt;
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title desc">
+<title id="title">Media Metrics — Campaign Analytics Dashboard</title><desc id="desc">A dark charcoal and amber banner for a local React, Node.js and SQLite campaign analytics app.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171821"/><stop offset="1" stop-color="#292a36"/></linearGradient><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#7a8a4e" stroke-opacity=".18"/></pattern></defs>
+<rect width="1200" height="260" rx="22" fill="url(#bg)"/><rect width="1200" height="260" rx="22" fill="url(#grid)"/>
+<rect x="44" y="31" width="166" height="27" rx="13" fill="#343124" stroke="#d4a017"/><circle cx="61" cy="44" r="4" fill="#d4a017"/><text x="77" y="49" fill="#f1d48a" font-family="monospace" font-size="11" letter-spacing="2">PROJECT / 02</text>
+<text x="44" y="126" fill="#f5f0e8" font-family="Arial, sans-serif" font-size="58" font-weight="700">MEDIA METRICS</text><text x="47" y="165" fill="#e0b64f" font-family="monospace" font-size="19" letter-spacing="1.5">CAMPAIGN ANALYTICS DASHBOARD</text><text x="47" y="204" fill="#d6d0c4" font-family="Arial, sans-serif" font-size="17">Import campaign data • Explore channels • Compare performance</text><text x="47" y="235" fill="#a8a78f" font-family="monospace" font-size="12" letter-spacing="1.2">REACT / NODE.JS / SQLITE</text>
+<g transform="translate(1005 57)"><rect width="140" height="145" rx="18" fill="#20212b" stroke="#d4a017" stroke-width="2"/><path d="M27 115V83h20v32M61 115V54h20v61M95 115V27h20v88" fill="#b78a32" stroke="#e3bf6b" stroke-width="2"/><path d="M24 35L58 58L88 40L116 20" fill="none" stroke="#9aa16a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="35" r="4" fill="#f5f0e8"/><circle cx="58" cy="58" r="4" fill="#f5f0e8"/><circle cx="88" cy="40" r="4" fill="#f5f0e8"/><circle cx="116" cy="20" r="4" fill="#f5f0e8"/></g>
+</svg>
