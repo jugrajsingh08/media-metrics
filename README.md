@@ -2,9 +2,11 @@
 
 ![Media Metrics Hero](docs/hero.svg)
 
-A local campaign analytics dashboard built with React, Node.js, and SQLite. Import CSV data, filter by campaign/date/channel, and view aggregated metrics.
+A campaign analytics dashboard built with React, Node.js, and SQLite. Import CSV data, filter by campaign/date/channel, and explore aggregated performance metrics.
 
-> **Status:** Local single-user demo. The application can be deployed as one Node.js service; configure persistent storage for the SQLite database.
+**Live demo:** https://media-metrics.onrender.com/
+
+> **Status:** Deployed on Render (Free plan). This is a single-user portfolio demo. The current free service uses an ephemeral filesystem, so SQLite records may reset when the service restarts, spins down, or is redeployed. Use **Load demo data** to populate the dashboard again.
 
 ## Features
 
@@ -34,6 +36,12 @@ A local campaign analytics dashboard built with React, Node.js, and SQLite. Impo
 | Backend | Node.js 22.19+ (built-in `node:sqlite`), HTTP server |
 | Database | SQLite (file-based, `data/metrics.sqlite`) |
 | Testing | Node.js built-in test runner (unit and API integration tests) |
+
+## Live Demo
+
+Open https://media-metrics.onrender.com/ and select **Load demo data** to populate the dashboard with the included fictional campaign dataset. You can also import your own CSV file while the service is running.
+
+**Persistence note:** The current Render Free deployment does not have a persistent disk. Data imported into its SQLite database is temporary and may be cleared when the instance restarts, spins down, or is redeployed. This limitation applies to the hosted demo; local development data is stored in the local `data/metrics.sqlite` file.
 
 ## Setup
 
@@ -107,9 +115,9 @@ date,campaign,channel,impressions,clicks,spend
 
 ## Limitations
 
-- Single-user application; no authentication
-- No production deployment or Docker setup
-- No public deployment is currently configured
+- Single-user application; no authentication or multi-user support
+- The Render Free deployment uses temporary filesystem storage, so hosted SQLite data is not guaranteed to persist across restarts, spin-downs, or redeployments
+- No Docker setup or persistent hosted database is currently configured
 
 ## Future Steps
 
