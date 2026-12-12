@@ -4,7 +4,7 @@
 
 A local campaign analytics dashboard built with React, Node.js, and SQLite. Import CSV data, filter by campaign/date/channel, and view aggregated metrics.
 
-> **Status:** Local single-user demo; not deployed.
+> **Status:** Local single-user demo. The application can be deployed as one Node.js service; configure persistent storage for the SQLite database.
 
 ## Features
 
@@ -33,7 +33,7 @@ A local campaign analytics dashboard built with React, Node.js, and SQLite. Impo
 | Frontend | React, Vite, CSS |
 | Backend | Node.js 22.19+ (built-in `node:sqlite`), HTTP server |
 | Database | SQLite (file-based, `data/metrics.sqlite`) |
-| Testing | Node test runner (5 test files) |
+| Testing | Node.js built-in test runner (unit and API integration tests) |
 
 ## Setup
 
@@ -46,6 +46,10 @@ npm start
 ```
 
 Open `http://localhost:3001`.
+
+### Database location
+
+The default database file is `data/metrics.sqlite`. To use a persistent disk on a hosting platform, mount the disk and set `DB_PATH` to a file inside that mount (for example, `/data/metrics.sqlite`). The parent directory for a custom `DB_PATH` must already exist. The server uses the hosting platform's `PORT` environment variable when provided.
 
 ## Development
 
@@ -63,7 +67,12 @@ npm run dev
 npm test
 ```
 
-Five test suites cover: BOM/quoted CSV fields, invalid dates/rows/spend/clicks, weighted CTR, zero denominator, and malformed CSV.
+The test suite uses Node.js built-in `node:test` and `node:assert`:
+
+- `data.test.js` tests BOM and quoted CSV fields, invalid dates and values, weighted CTR, zero-denominator handling, missing headers, and malformed CSV.
+- `server.test.js` starts the real HTTP server with a temporary SQLite database and tests successful imports, atomic rejection of invalid files, duplicate-record updates, dashboard filtering, and invalid date ranges.
+
+Run `npm test` before committing changes. The integration tests use a temporary database and do not modify your local `data/metrics.sqlite` file.
 
 ## CSV Format
 
@@ -72,7 +81,7 @@ date,campaign,channel,impressions,clicks,spend
 2026-11-15,Winter Launch,Search,1000,40,800
 ```
 
-- **Dates:** YYYY-MM-DD format
+- **Dates:** Real calendar dates in `YYYY-MM-DD` format
 - **Impressions/Clicks:** Non-negative integers; clicks cannot exceed impressions
 - **Spend:** Non-negative, in INR
 - **Limits:** Max 2 MB file, max 10,000 data rows
@@ -91,15 +100,16 @@ date,campaign,channel,impressions,clicks,spend
 |------|---------|
 | `src.jsx` | React UI, state management, API calls |
 | `data.js` | CSV parsing, validation, aggregation logic |
-| `server.js` | HTTP routing, SQL queries, transactions |
-| `data.test.js` | Parser and calculation test suites |
+| `server.js` | HTTP routing, SQL queries, transactions and date-filter validation |
+| `data.test.js` | CSV parser and calculation unit tests |
+| `server.test.js` | HTTP API integration tests using a temporary SQLite database |
 | `vite.config.js` | Vite build configuration |
 
 ## Limitations
 
-- Single-user local application; no authentication
+- Single-user application; no authentication
 - No production deployment or Docker setup
-- No public deployment
+- No public deployment is currently configured
 
 ## Future Steps
 
