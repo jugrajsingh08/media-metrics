@@ -1,5 +1,7 @@
 # Media Metrics
 
+[![CI](https://github.com/jugrajsingh08/media-metrics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jugrajsingh08/media-metrics/actions/workflows/ci.yml)
+
 ![Media Metrics Hero](docs/hero.svg)
 
 A campaign analytics dashboard built with React, Node.js, and SQLite. Import CSV data, filter by campaign/date/channel, and explore aggregated performance metrics.
