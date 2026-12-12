@@ -9,7 +9,7 @@ function App() {
   const [busy,setBusy] = useState(false), [notice,setNotice] = useState(''), [errors,setErrors] = useState([]), [failure,setFailure] = useState(false), [revision,setRevision] = useState(0);
   useEffect(() => {
     const abort = new AbortController();
-    fetch('/api/dashboard?' + new URLSearchParams(filters), { signal:abort.signal }).then(async response => { const body=await response.json(); if (!response.ok) throw Error(body.error); return body; }).then(setData).catch(error => { if (error.name !== 'AbortError') { setFailure(true); setNotice('Could not load dashboard. Check the Node server and retry.'); } });
+    fetch('/api/dashboard?' + new URLSearchParams(filters), { signal:abort.signal }).then(async response => { const body=await response.json(); if (!response.ok) throw Error(body.error); return body; }).then(setData).catch(error => { if (error.name !== 'AbortError') { setFailure(true); setNotice(error.message || 'Could not load dashboard. Check the Node server and retry.'); } });
     return () => abort.abort();
   }, [filters,revision]);
   async function upload(csv) {
