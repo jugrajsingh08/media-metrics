@@ -1,8 +1,8 @@
 {
   "name": "media-metrics",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Campaign analytics dashboard using React, Node.js, and SQLite",
+  "type": "module",
   "scripts": {
     "test": "node --test",
     "dev": "vite",
@@ -10,10 +10,6 @@
     "build": "vite build",
     "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "dependencies": {
     "csv-parse": "^7.0.3",
     "react": "^19.3.1",
@@ -21,5 +17,8 @@
   },
   "devDependencies": {
     "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=22.19.0"
   }
 }
