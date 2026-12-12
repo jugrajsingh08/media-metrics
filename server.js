@@ -36,6 +36,21 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { imported: result.rows.length });
     }
     if (req.method === 'GET' && url.pathname === '/api/dashboard') {
+      // Validate date values before comparing ISO date strings.
+      const from = url.searchParams.get('from');
+      const to = url.searchParams.get('to');
+      const isValidDate = value => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+        const parsed = new Date(`${value}T00:00:00.000Z`);
+        return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+      };
+      if ((from && !isValidDate(from)) || (to && !isValidDate(to))) {
+        return send(res, 400, { error: 'Date filters must use a real date in YYYY-MM-DD format.' });
+      }
+      if (from && to && from > to) {
+        return send(res, 400, { error: 'The start date must be on or before the end date.' });
+      }
+
       const clauses = [], params = [];
       for (const field of ['channel','campaign']) {
         if (url.searchParams.get(field)) { clauses.push(`${field} = ?`); params.push(url.searchParams.get(field)); }
